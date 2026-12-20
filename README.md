@@ -1,35 +1,37 @@
 # iot-lab
 
-Repo học IoT 26 tuần: từ ESP32-S3 lên BLE, Wi-Fi, MQTT/TLS, backend, dashboard và OTA.
+A 26-week IoT learning repository: from ESP32-S3 fundamentals to BLE, Wi-Fi, MQTT/TLS, backend, dashboard, and OTA.
 
-## Mục tiêu học
+## Learning Objectives
 
-- Nắm chắc nền tảng ESP32 + ESP-IDF: GPIO, I2C, SPI, ADC, timer, task và stack.
-- Tự viết driver cảm biến tối thiểu trước khi dùng thư viện hoàn chỉnh.
-- Làm BLE provisioning hai chiều ổn định, reconnect được.
-- Dựng một lát cắt IoT end-to-end: thiết bị → MQTT/TLS → backend/data store → dashboard/app → OTA và giám sát.
-- Mỗi tuần một commit có bằng chứng (code, log, ảnh đo, sơ đồ) và một mục trong `notes/pitfalls.md`.
+- Build a solid foundation in ESP32 and ESP-IDF: GPIO, I2C, SPI, ADC, timers, tasks, and stack management.
+- Write basic sensor drivers from scratch before adopting complete libraries.
+- Implement reliable two-way BLE provisioning with reconnection support.
+- Build an end-to-end IoT vertical slice: device → MQTT/TLS → backend/data store → dashboard/app → OTA and monitoring.
+- Produce one evidence-backed commit every week (code, logs, measurement photos, diagrams) and add one entry to `notes/pitfalls.md`.
 
-Chi tiết lộ trình: vault Obsidian `8 - IoT/IoT Roadmap.md`. Cổng kiểm tra: `8 - IoT/guides/04-checkpoints.md`.
+Detailed roadmap: Obsidian vault `8 - IoT/IoT Roadmap.md`.
+
+Checkpoints: `8 - IoT/guides/04-checkpoints.md`.
 
 ## Board
 
-- **ESP32-S3 DevKit** ×1, cáp USB data.
-- Logic 3.3V; không đưa 5V vào GPIO.
-- Toolchain: Homebrew, ESP-IDF (ghim version trong `docs/environment.md`), VS Code + ESP-IDF extension, Git, Wokwi cho phần mô phỏng.
+- **ESP32-S3 DevKit** ×1, USB data cable.
+- 3.3V logic; never apply 5V to GPIO pins.
+- Toolchain: Homebrew, ESP-IDF (pin the version in `docs/environment.md`), VS Code + ESP-IDF extension, Git, and Wokwi for simulation.
 
-## Board và quy trình tuần
+## Board and Weekly Workflow
 
-Board: https://github.com/22Teikk/iot-lab/projects — project **iot-lab — Lộ trình 26 tuần** (7 milestone theo giai đoạn).
+Board: https://github.com/22Teikk/iot-lab/projects — project **iot-lab — 26-Week Roadmap** (7 milestones organized by phase).
 
-- Issue #1–#27 = tuần 00–26. Field `Tuần` (0–26) và `Status` (Todo / In Progress / Done).
-- Mỗi mục trong "Tiêu chí nghiệm thu" của tuần là một **sub-issue** của issue tuần, nhãn `task`, tiêu đề `Tuần NN.k · ...`; tick checkbox khi đạt.
-- Board theo giai đoạn (`GĐ0`…`GĐ6`) hiện issue tuần; board `Việc nhỏ` hiện toàn bộ sub-issue đang mở.
-- Dòng đời tuần: `Todo` → báo kết quả lần đầu (`KQ: ... | BC: ...`) → `In Progress` → gate Chủ nhật 21:00 đạt → `Done` + close issue tuần và sub-issue đạt.
-- `scripts/week-status.sh <issue-number> <Todo|In Progress|Done>`: đặt `Status` trên project.
-- Workflow tuần: commit + push bằng chứng lên `main`, dán vào comment/chú thích issue; secret không commit.
+- Issues #1–#27 = weeks 00–26. Fields: `Week` (0–26) and `Status` (Todo / In Progress / Done).
+- Each acceptance criterion for a week must be a **sub-issue** of that week's issue, labeled `task`, with the title format `Week NN.k · ...`. Check the checkbox once the criterion is met.
+- Phase boards (`GĐ0`…`GĐ6`) display weekly issues. The `Small Tasks` board displays all open sub-issues.
+- Weekly lifecycle: `Todo` → submit the initial result (`Result: ... | Evidence: ...`) → `In Progress` → pass the Sunday 21:00 gate → `Done` + close the weekly issue and completed sub-issues.
+- `scripts/week-status.sh <issue-number> <Todo|In Progress|Done>`: update the `Status` field in the project.
+- Weekly workflow: commit and push evidence to `main`, then include it in the issue comment/description. Never commit secrets.
 
-## Cấu trúc thư mục dự kiến
+## Planned Directory Structure
 
 ```text
 iot-lab/
@@ -58,12 +60,12 @@ iot-lab/
 └── .github/workflows/
 ```
 
-Chưa tạo tất cả thư mục ngay; tạo khi bắt đầu phần tương ứng.
+Do not create all directories upfront. Create each directory when its corresponding phase begins.
 
-## Quy ước mỗi tuần
+## Weekly Requirements
 
-- Code chạy được + README/ghi chú cách chạy.
-- Sơ đồ nối dây khi có phần cứng.
-- Log/test chứng minh kết quả.
-- Một mục trong `notes/pitfalls.md`: triệu chứng → nguyên nhân → cách xác minh → cách sửa.
-- Không commit secret (token, Wi-Fi password, key).
+- Working code + README/documentation explaining how to run it.
+- Wiring diagram whenever hardware is involved.
+- Logs/tests demonstrating successful results.
+- One entry in `notes/pitfalls.md`, following the format: symptom → cause → verification method → fix.
+- Never commit secrets (tokens, Wi-Fi passwords, keys).
