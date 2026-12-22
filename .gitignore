@@ -1,0 +1,70 @@
+
+# ==========================================
+# ESP-IDF Build Artifacts
+# ==========================================
+build/
+sdkconfig.old
+dependencies.lock
+
+# Generated binaries and build files
+*.bin
+*.elf
+*.map
+*.hex
+*.uf2
+*.o
+*.a
+*.d
+*.pyc
+
+# ==========================================
+# ESP-IDF Configuration
+# ==========================================
+# Keep sdkconfig if project configuration is shared.
+# Ignore only if each developer uses local configuration.
+# sdkconfig
+
+# ==========================================
+# VS Code
+# ==========================================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# ==========================================
+# Logs and Temporary Files
+# ==========================================
+*.log
+*.tmp
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# Secrets and Credentials
+# ==========================================
+.env
+.env.*
+!.env.example
+
+secrets/
+credentials.json
+private_key.pem
+*.key
+*.pem
+
+# ==========================================
+# ESP-IDF Core Dumps
+# ==========================================
+core
+core.*
